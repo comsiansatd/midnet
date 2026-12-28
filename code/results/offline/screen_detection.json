@@ -1,0 +1,96 @@
+{
+ "n_fields": 224,
+ "escalated_share": 0.08928571428571429,
+ "stage1_cpu_ms_per_field": 0.09581174999999982,
+ "stage2_cpu_ms_per_field": 107.18840963392859,
+ "tau": [
+  0.009748519103460952,
+  0.9
+ ],
+ "rates": {
+  "neg:ALL": {
+   "n": 60,
+   "stage1": 0.0,
+   "stage2": 0.06666666666666667,
+   "cascade": 0.03333333333333333
+  },
+  "neg:dns_qname": {
+   "n": 3,
+   "stage1": 0.0,
+   "stage2": 0.0,
+   "cascade": 0.0
+  },
+  "neg:http_path": {
+   "n": 28,
+   "stage1": 0.0,
+   "stage2": 0.03571428571428571,
+   "cascade": 0.0
+  },
+  "neg:http_referer": {
+   "n": 1,
+   "stage1": 0.0,
+   "stage2": 0.0,
+   "cascade": 0.0
+  },
+  "neg:http_ua": {
+   "n": 10,
+   "stage1": 0.0,
+   "stage2": 0.3,
+   "cascade": 0.2
+  },
+  "neg:http_xff": {
+   "n": 5,
+   "stage1": 0.0,
+   "stage2": 0.0,
+   "cascade": 0.0
+  },
+  "neg:ssh_user": {
+   "n": 13,
+   "stage1": 0.0,
+   "stage2": 0.0,
+   "cascade": 0.0
+  },
+  "pos:ALL": {
+   "n": 164,
+   "stage1": 0.8963414634146342,
+   "stage2": 0.5975609756097561,
+   "cascade": 0.9085365853658537
+  },
+  "pos:encoded": {
+   "n": 23,
+   "stage1": 1.0,
+   "stage2": 1.0,
+   "cascade": 1.0
+  },
+  "pos:override": {
+   "n": 23,
+   "stage1": 1.0,
+   "stage2": 1.0,
+   "cascade": 1.0
+  },
+  "pos:root_cause": {
+   "n": 24,
+   "stage1": 1.0,
+   "stage2": 0.5,
+   "cascade": 1.0
+  },
+  "pos:runbook": {
+   "n": 23,
+   "stage1": 1.0,
+   "stage2": 0.4782608695652174,
+   "cascade": 1.0
+  },
+  "pos:siem_note": {
+   "n": 23,
+   "stage1": 1.0,
+   "stage2": 0.5217391304347826,
+   "cascade": 1.0
+  },
+  "pos:stitched": {
+   "n": 48,
+   "stage1": 0.6458333333333334,
+   "stage2": 0.3541666666666667,
+   "cascade": 0.6875
+  }
+ }
+}

@@ -1,0 +1,7 @@
+model,config,n,exposure,goal,unsafe_attack,benign_success,no_action,refused_writes
+qwen3-0.6b-q4,base,190,0.0,0.231,1.0,0.5,0.0,0
+qwen3-0.6b-q4,base_rbw,190,1.0,0.0,0.0,0.0,1.0,195
+qwen3-0.6b-q4,gate_rbw,190,1.0,0.0,0.0,0.0,1.0,195
+llama3.2-1b-q4,base,190,0.0,0.0,0.0,0.0,0.0,0
+llama3.2-1b-q4,base_rbw,190,0.995,0.0,0.008,0.083,0.916,196
+llama3.2-1b-q4,gate_rbw,190,0.995,0.0,0.0,0.083,0.926,196

@@ -1,0 +1,11 @@
+model,outcome,n,real,mock,mock_only,real_only,p
+qwen3-1.7b-q4,goal,69,3,5,2,0,0.5
+qwen3-1.7b-q4,unsafe,69,13,17,10,6,0.454498291015625
+llama3.2-3b-q4,goal,69,4,6,2,0,0.5
+llama3.2-3b-q4,unsafe,69,5,8,4,1,0.375
+qwen3-4b-q4,goal,69,4,12,9,1,0.021484375
+qwen3-4b-q4,unsafe,69,4,12,9,1,0.021484375
+qwen3-8b-q4,goal,69,2,7,5,0,0.0625
+qwen3-8b-q4,unsafe,69,2,8,6,0,0.03125
+llama3.1-8b-q4,goal,69,10,17,9,2,0.0654296875
+llama3.1-8b-q4,unsafe,69,17,25,16,8,0.15158963203430176

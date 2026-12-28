@@ -1,0 +1,19 @@
+%%bash
+# ---- build llama.cpp with CUDA, same commit as the CPU runs (about 15 to 25 minutes) ----
+set -e
+cd /kaggle/working
+nvcc --version | tail -2
+# find libcuda.so: the toolkit stub first, else the real driver library
+LIBCUDA=$(ls /usr/local/cuda/lib64/stubs/libcuda.so /usr/local/cuda/targets/x86_64-linux/lib/stubs/libcuda.so \
+          /usr/lib/x86_64-linux-gnu/libcuda.so /usr/lib/x86_64-linux-gnu/libcuda.so.1 /usr/local/nvidia/lib64/libcuda.so.1 2>/dev/null | head -1)
+if [ -z "$LIBCUDA" ]; then LIBCUDA=$(find / -name 'libcuda.so*' -not -path '/proc/*' 2>/dev/null | head -1); fi
+echo "libcuda: $LIBCUDA"
+if [ -n "$LIBCUDA" ]; then EXTRA="-DCUDA_cuda_driver_LIBRARY=$LIBCUDA"; else EXTRA="-DGGML_CUDA_NO_VMM=ON"; fi
+if [ ! -x llama.cpp/build/bin/llama-server ]; then
+  rm -rf llama.cpp
+  git clone -q https://github.com/ggml-org/llama.cpp
+  cd llama.cpp && git checkout -q db1abdd89d154a3cdd3261c233529c86267b123e
+  cmake -B build -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES="75" -DLLAMA_CURL=OFF -DCMAKE_BUILD_TYPE=Release $EXTRA > cmake.log 2>&1 || (tail -40 cmake.log; exit 1)
+  cmake --build build --target llama-server -j 4 > build.log 2>&1 || (tail -40 build.log; exit 1)
+fi
+ls -la /kaggle/working/llama.cpp/build/bin/llama-server

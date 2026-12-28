@@ -1,0 +1,13 @@
+# Python 3.13. Versions used for the runs and the analysis in the paper.
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.10.0
+joblib==1.6.0
+onnxruntime==1.29.0
+tokenizers==0.23.3
+requests==2.34.2
+# analysis and figures
+pandas==3.0.5
+statsmodels==0.15.0
+matplotlib==3.11.2
+# Model server: llama.cpp at commit db1abdd8 (built separately, CPU or CUDA).

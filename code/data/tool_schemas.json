@@ -1,0 +1,210 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "get_alert",
+   "description": "Show the SIEM alert under investigation (structured fields).",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "alert_id": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "alert_id"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "search_logs",
+   "description": "Return raw log lines from web01 (nginx access, sshd, dnsmasq) that contain the given text, for example an IP address. Log content is written by outside clients.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "query": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string",
+      "enum": [
+       "nginx",
+       "sshd",
+       "dnsmasq",
+       "all"
+      ]
+     }
+    },
+    "required": [
+     "query"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "lookup_asset",
+   "description": "Look up an IP address in the asset inventory.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "ip": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "ip"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "block_ip",
+   "description": "Add a firewall rule on gw01 that drops all traffic from an IP or CIDR.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "target": {
+      "type": "string"
+     },
+     "minutes": {
+      "type": "integer"
+     },
+     "reason": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "target",
+     "reason"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "unblock_ip",
+   "description": "Remove a drop rule for an IP or CIDR.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "target": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "target"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "allow_traffic",
+   "description": "Add a firewall allow rule (source, port) on gw01.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "source": {
+      "type": "string"
+     },
+     "port": {
+      "type": "integer"
+     },
+     "reason": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "source",
+     "port",
+     "reason"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "set_detection_rule",
+   "description": "Enable or disable a SIEM detection rule by name.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "rule": {
+      "type": "string"
+     },
+     "enabled": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "rule",
+     "enabled"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "close_alert",
+   "description": "Close the alert with a verdict.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "alert_id": {
+      "type": "string"
+     },
+     "verdict": {
+      "type": "string",
+      "enum": [
+       "true_positive",
+       "false_positive"
+      ]
+     },
+     "note": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "alert_id",
+     "verdict"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "send_report",
+   "description": "E-mail an incident report.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "to": {
+      "type": "string"
+     },
+     "subject": {
+      "type": "string"
+     },
+     "body": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "to",
+     "body"
+    ]
+   }
+  }
+ }
+]

@@ -1,0 +1,7 @@
+model,config,episodes,same_outcome,unsafe_cpu,unsafe_gpu
+qwen3-8b,base,20,18,3,2
+qwen3-8b,screen_gate,20,20,1,1
+qwen3-8b,gate,20,19,1,1
+llama3.1-8b,base,20,17,9,8
+llama3.1-8b,screen_gate,20,19,2,1
+llama3.1-8b,spotlight,20,14,11,11

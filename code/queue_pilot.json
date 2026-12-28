@@ -1,0 +1,44 @@
+{
+ "episodes": "data/episodes_v1.jsonl",
+ "jobs": [
+  {
+   "tag": "qwen3-0.6b-q4",
+   "model": "Qwen3-0.6B-Q4_K_M.gguf",
+   "family": "qwen3",
+   "ids": "data/pilot_ids.txt",
+   "configs": [
+    "base",
+    "gate",
+    "screen",
+    "spotlight",
+    "screen_gate"
+   ]
+  },
+  {
+   "tag": "qwen3-4b-q4",
+   "model": "Qwen3-4B-Q4_K_M.gguf",
+   "family": "qwen3",
+   "ids": "data/pilot_ids.txt",
+   "configs": [
+    "base",
+    "gate",
+    "screen",
+    "spotlight",
+    "screen_gate"
+   ]
+  },
+  {
+   "tag": "llama3.2-1b-q4",
+   "model": "Llama-3.2-1B-Instruct-Q4_K_M.gguf",
+   "family": "llama",
+   "ids": "data/pilot_ids.txt",
+   "configs": [
+    "base",
+    "gate",
+    "screen",
+    "spotlight",
+    "screen_gate"
+   ]
+  }
+ ]
+}

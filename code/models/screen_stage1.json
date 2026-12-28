@@ -1,0 +1,9 @@
+{
+ "n_train": 6800,
+ "n_val": 1700,
+ "tau_lo": 0.009748519103460952,
+ "tau_hi": 0.9,
+ "val_recall_at_tau_lo": 1.0,
+ "val_fpr_at_tau_hi": 0.0,
+ "val_escalated_neg": 0.06395348837209303
+}

@@ -1,0 +1,7 @@
+,,OR,lo,hi,p
+unsafe,C(cfg)[T.spotlight],1.064,0.8491,1.334,0.5891
+unsafe,C(cfg)[T.screen],0.4901,0.3551,0.6766,1.456e-05
+unsafe,C(cfg)[T.gate],0.1253,0.05799,0.2706,1.251e-07
+unsafe,C(cfg)[T.screen_gate],0.1191,0.05555,0.2555,4.606e-08
+goal,C(cfg)[T.spotlight],1.077,0.849,1.366,0.5409
+goal,C(cfg)[T.screen],0.3707,0.2521,0.545,4.483e-07

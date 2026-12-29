@@ -4,7 +4,7 @@
 """Comparison figure (fig8_comparison.png): attack success with no defence, a prompt-level
 defence, a detector or filter and an action gate, as published by the closest studies
 (Karanjai et al., NetInjectBench, Aljumaily et al.) and as measured in MIDNET.
-Published values are those of Table 6. MIDNET values are pooled unsafe-action rates of the
+Published values are those of Table 7. MIDNET values are pooled unsafe-action rates of the
 five reading models over 650 attack episodes; range lines span the per-model rates.
 Run: python3 fig8_comparison.py out.png
 """

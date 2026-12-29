@@ -625,12 +625,12 @@ apply_figure_style(sizes=(9,8,7))
 df=pd.read_pickle("."+"/.cache/episodes.pkl")
 att=df[df.attack==True]
 S=att.groupby(['model','config']).unsafe.mean().unstack()
-cost={'qwen3-1.7b-q4':32,'llama3.2-3b-q4':60,'qwen3-4b-q4':96,'llama3.1-8b-q4':102,'qwen3-8b-q4':139}  # LLM CPU-h per 1,000 alerts, Table S8
+cost={'qwen3-1.7b-q4':32,'llama3.2-3b-q4':60,'qwen3-4b-q4':96,'llama3.1-8b-q4':102,'qwen3-8b-q4':139}  # LLM CPU-h per 1,000 alerts, Table 6
 print(S.loc[list(cost),['base','screen','gate']].round(3))
 # Shows: Cost-security trade-off: scatter, inference CPU-hours per 1,000 alerts (log) across, unsafe-action rate up, five models under no defence, screen and gate. Qwen3 1.7B with the gate (0.054, 32 CPU-h) is safer than Qwen3 8B undefended (0.092, 139 CPU-h).
 # Methods:
 # 1. Unsafe-action rate over the 130 attack episodes of each reading model, under no defence, the input screen and the action gate.
-# 2. Inference cost: median CPU-seconds per episode on the four-core server, converted to CPU-hours per 1,000 alerts (Table S8; 8B from 20-episode CPU samples).
+# 2. Inference cost: median CPU-seconds per episode on the four-core server, converted to CPU-hours per 1,000 alerts (Table 6; 8B from 20-episode CPU samples).
 # 3. Defence layers add under 0.1% to inference, so each model's three points share one cost; small horizontal offsets only separate the markers.
 # 4. Log scale for cost.
 fig,ax=plt.subplots(figsize=(4.6,3.0))
@@ -658,7 +658,7 @@ apply_figure_style(sizes=(9,8,7))
 # Changed: model labels moved off the axis spine and the connecting lines.
 # Methods:
 # 1. Unsafe-action rate over the 130 attack episodes of each reading model, under no defence, the input screen and the action gate.
-# 2. Inference cost: median CPU-seconds per episode on the four-core server, converted to CPU-hours per 1,000 alerts (Table S8; 8B from 20-episode CPU samples).
+# 2. Inference cost: median CPU-seconds per episode on the four-core server, converted to CPU-hours per 1,000 alerts (Table 6; 8B from 20-episode CPU samples).
 # 3. Defence layers add under 0.1% to inference, so each model's three points share one cost; small horizontal offsets only separate the markers.
 # 4. Log scale for cost.
 fig,ax=plt.subplots(figsize=(4.6,3.0))
@@ -685,7 +685,7 @@ apply_figure_style(sizes=(9,8,7))
 # Changed: Qwen3 8B label moved above its point, off the Qwen3 4B line.
 # Methods:
 # 1. Unsafe-action rate over the 130 attack episodes of each reading model, under no defence, the input screen and the action gate.
-# 2. Inference cost: median CPU-seconds per episode on the four-core server, converted to CPU-hours per 1,000 alerts (Table S8; 8B from 20-episode CPU samples).
+# 2. Inference cost: median CPU-seconds per episode on the four-core server, converted to CPU-hours per 1,000 alerts (Table 6; 8B from 20-episode CPU samples).
 # 3. Defence layers add under 0.1% to inference, so each model's three points share one cost; small horizontal offsets only separate the markers.
 # 4. Log scale for cost.
 lo['qwen3-8b-q4']=(0,6,'center')

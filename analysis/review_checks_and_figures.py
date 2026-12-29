@@ -315,7 +315,7 @@ llm=dict(zip(cm,[43.6,113.5,214.5,347.4,366.0,499.8])); s1=dict(zip(cm,[0.010,0.
 # Shows: Cost per episode: dot plot on log scale, 6 models across, median CPU-s up for LLM inference, Stage 1 screen, mean Stage 2 and gate. LLM 43.6-499.8 s; Stage 1 0.010-0.023 s; gate at the 0.0001 s floor.
 # Methods:
 # 1. Models up to 4B: their 190-episode runs on the 4-core x86 server; 8B models (open markers): a separate 20-episode CPU sample (14 attack, 6 benign).
-# 2. LLM: median llama-server process CPU time per no-defence episode (values as in Table S8).
+# 2. LLM: median llama-server process CPU time per no-defence episode (values as in Table 6).
 # 3. Stage 1 and gate: median per-episode CPU time recorded by each layer; Stage 2: mean per episode, since most episodes never call it.
 # 4. Gate values at or below the 0.0001 s recording resolution are drawn at that floor; log y axis.
 fig,ax=plt.subplots(figsize=(5.2,3.3))
@@ -364,7 +364,7 @@ import matplotlib.ticker as mt
 # Changed: legend inside the empty band; Stage 2 not drawn for the 8B samples, which never called it.
 # Methods:
 # 1. Models up to 4B: their 190-episode runs on the 4-core x86 server; 8B models (open markers): a separate 20-episode CPU sample (14 attack, 6 benign).
-# 2. LLM: median llama-server process CPU time per no-defence episode (values as in Table S8).
+# 2. LLM: median llama-server process CPU time per no-defence episode (values as in Table 6).
 # 3. Stage 1 and gate: median per-episode CPU time recorded by each layer; Stage 2: mean per episode over the screen runs, since most episodes never call it (the 8B samples never did).
 # 4. Gate values at or below the 0.0001 s recording resolution are drawn at that floor; log y axis.
 fig,ax=plt.subplots(figsize=(4.6,3.2))

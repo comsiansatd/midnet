@@ -1,7 +1,7 @@
 # MIDNET: Multi-model Injection Defence evaluation for network agents
 # Paper authors: Sheikh Tahir Bakhsh, Ali Kashif Bashir, Megat F. Zuhairi
 # Licence: MIT (see LICENSE)
-"""Rebuild the per-episode CPU cost table (supplementary material, Table S8) from the released logs.
+"""Rebuild the per-episode CPU cost table (Table 6 of the paper) from the released logs.
 
     python3 analysis/cost_table.py [code/results] > cost_table.csv
 
